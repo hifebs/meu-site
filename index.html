@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITALX — Desperte Seu Potencial</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --red: #c13b2a;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.9), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 160px 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 9vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+    max-width: 420px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 18px 44px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+  .btn-primary:hover::after { transform: translateX(100%); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(245,240,232,0.3);
+    padding: 18px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-product {
+    position: relative;
+    z-index: 2;
+    width: 300px;
+    height: 500px;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.5s forwards;
+  }
+
+  /* Product illustration SVG */
+  .product-can {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 100px;
+    right: 60px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 3;
+    animation: rotate 20s linear infinite;
+  }
+
+  .badge-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .badge-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.8);
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    padding: 40px 60px;
+    gap: 60px;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    overflow: hidden;
+  }
+
+  .divider-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+    opacity: 0.6;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .divider-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* BENEFITS */
+  .benefits {
+    padding: 120px 60px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-bottom: 80px;
+    max-width: 600px;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .benefit-card {
+    background: var(--gray);
+    padding: 48px 40px;
+    border-top: 3px solid transparent;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .benefit-card:hover {
+    border-top-color: var(--gold);
+    background: var(--gray2);
+    transform: translateY(-4px);
+  }
+
+  .benefit-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .benefit-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+
+  .benefit-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.55);
+    font-weight: 300;
+  }
+
+  /* STATS */
+  .stats {
+    padding: 100px 60px;
+    background: var(--gold);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats::before {
+    content: 'VITALX';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20rem;
+    color: rgba(0,0,0,0.06);
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+  }
+
+  .stat-item {
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    color: var(--black);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(10,10,10,0.6);
+    margin-top: 8px;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 120px 60px;
+    position: relative;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 80px;
+  }
+
+  .testimonial-card {
+    background: var(--gray);
+    padding: 40px;
+    border-left: 3px solid var(--gold);
+    transition: all 0.3s;
+  }
+
+  .testimonial-card:hover { background: var(--gray2); }
+
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    font-weight: 300;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .author-info strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .author-info span {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.45);
+    letter-spacing: 0.08em;
+  }
+
+  /* PRICING */
+  .pricing {
+    padding: 120px 60px;
+    background: var(--gray);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 80px;
+  }
+
+  .pricing-card {
+    background: var(--black);
+    padding: 52px 40px;
+    position: relative;
+    transition: all 0.4s;
+  }
+
+  .pricing-card.featured {
+    background: var(--gold);
+    transform: translateY(-12px);
+  }
+
+  .pricing-card.featured * { color: var(--black) !important; }
+
+  .pricing-card:not(.featured):hover { background: var(--gray2); }
+
+  .plan-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white) !important;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+
+  .plan-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin: 24px 0;
+  }
+
+  .plan-price sup {
+    font-size: 1.5rem;
+    vertical-align: top;
+    margin-top: 12px;
+  }
+
+  .plan-price span {
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    opacity: 0.6;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin: 32px 0;
+  }
+
+  .plan-features li {
+    padding: 12px 0;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .pricing-card.featured .plan-features li {
+    border-top-color: rgba(10,10,10,0.12);
+    color: rgba(10,10,10,0.8);
+  }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .pricing-card.featured .plan-features li::before { color: var(--black); }
+
+  .btn-plan {
+    width: 100%;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+
+  .btn-plan-outline {
+    background: transparent;
+    border: 1px solid rgba(245,240,232,0.25);
+    color: var(--white);
+  }
+
+  .btn-plan-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn-plan-dark {
+    background: var(--black);
+    color: var(--gold);
+  }
+
+  .btn-plan-dark:hover { background: var(--gray); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+
+  .cta-banner .section-title {
+    max-width: 800px;
+    margin: 0 auto 32px;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+  }
+
+  .cta-banner .hero-desc {
+    max-width: 500px;
+    margin: 0 auto 48px;
+  }
+
+  .cta-banner .btn-primary { font-size: 1rem; padding: 22px 60px; }
+
+  .guarantee {
+    margin-top: 28px;
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 140px 24px 80px; }
+    .benefits { padding: 80px 24px; }
+    .benefits-grid, .testimonials-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 60px 24px; }
+    .testimonials, .pricing { padding: 80px 24px; }
+    .cta-banner { padding: 80px 24px; }
+    footer { flex-direction: column; gap: 32px; text-align: center; padding: 40px 24px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; gap: 24px; }
+    .divider { padding: 24px; gap: 24px; }
+    .pricing-card.featured { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VITALX</div>
+  <button class="nav-cta" onclick="document.getElementById('comprar').scrollIntoView({behavior:'smooth'})">Comprar Agora</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Suplemento Premium · Fórmula Avançada</p>
+    <h1 class="hero-title">
+      DESPERTE<br>SEU<br>PODER
+      <span>interior</span>
+    </h1>
+    <p class="hero-desc">
+      VITALX é a fórmula de alto desempenho que transforma energia, foco e resistência — desenvolvida com ingredientes de grau clínico para resultados reais.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('comprar').scrollIntoView({behavior:'smooth'})">Quero Resultados →</button>
+      <button class="btn-secondary" onclick="document.getElementById('beneficios').scrollIntoView({behavior:'smooth'})">Saiba mais</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-glow"></div>
+    <!-- Product Illustration -->
+    <div class="hero-product">
+      <svg viewBox="0 0 280 480" class="product-can" xmlns="http://www.w3.org/2000/svg">
+        <!-- Can body -->
+        <defs>
+          <linearGradient id="canGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#1a1a1a"/>
+            <stop offset="30%" style="stop-color:#2a2a2a"/>
+            <stop offset="60%" style="stop-color:#333"/>
+            <stop offset="100%" style="stop-color:#111"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#a07830"/>
+            <stop offset="50%" style="stop-color:#e8c96a"/>
+            <stop offset="100%" style="stop-color:#c9a84c"/>
+          </linearGradient>
+          <linearGradient id="topGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#333"/>
+            <stop offset="50%" style="stop-color:#555"/>
+            <stop offset="100%" style="stop-color:#222"/>
+          </linearGradient>
+        </defs>
+        <!-- Can shadow -->
+        <ellipse cx="140" cy="460" rx="80" ry="12" fill="rgba(0,0,0,0.5)"/>
+        <!-- Main body -->
+        <rect x="60" y="60" width="160" height="380" rx="12" fill="url(#canGrad)"/>
+        <!-- Gold stripe top -->
+        <rect x="60" y="60" width="160" height="40" rx="0" fill="url(#goldGrad)"/>
+        <!-- Gold stripe bottom -->
+        <rect x="60" y="390" width="160" height="30" rx="0" fill="url(#goldGrad)"/>
+        <!-- Top cap -->
+        <ellipse cx="140" cy="60" rx="80" ry="14" fill="url(#topGrad)"/>
+        <!-- Bottom cap -->
+        <ellipse cx="140" cy="440" rx="80" ry="14" fill="#111"/>
+        <!-- Center label area -->
+        <rect x="70" y="110" width="140" height="270" rx="4" fill="rgba(255,255,255,0.02)"/>
+        <!-- Brand name -->
+        <text x="140" y="185" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="52" fill="#c9a84c" letter-spacing="4">VITALX</text>
+        <!-- Tagline -->
+        <text x="140" y="215" text-anchor="middle" font-family="sans-serif" font-size="11" fill="rgba(245,240,232,0.5)" letter-spacing="4">ENERGY · FOCUS · POWER</text>
+        <!-- Decorative line -->
+        <line x1="85" y1="230" x2="195" y2="230" stroke="#c9a84c" stroke-width="1" opacity="0.4"/>
+        <!-- Accent text -->
+        <text x="140" y="270" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(245,240,232,0.35)" letter-spacing="3">FÓRMULA AVANÇADA</text>
+        <text x="140" y="295" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(245,240,232,0.35)" letter-spacing="3">30 DOSES</text>
+        <!-- Shine effect -->
+        <rect x="185" y="65" width="18" height="370" rx="9" fill="rgba(255,255,255,0.04)"/>
+        <!-- Tab on top -->
+        <ellipse cx="140" cy="46" rx="18" ry="5" fill="#444" stroke="#555" stroke-width="1"/>
+        <rect x="132" y="42" width="16" height="10" rx="3" fill="#444"/>
+      </svg>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-text">30</div>
+      <div class="badge-sub">dias de<br>garantia</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER MARQUEE -->
+<div class="divider">
+  <div class="divider-item"><div class="divider-dot"></div>Energia Sustentada</div>
+  <div class="divider-item"><div class="divider-dot"></div>Foco Mental</div>
+  <div class="divider-item"><div class="divider-dot"></div>Recuperação Rápida</div>
+  <div class="divider-item"><div class="divider-dot"></div>Sem Açúcar</div>
+  <div class="divider-item"><div class="divider-dot"></div>Fórmula Clínica</div>
+  <div class="divider-item"><div class="divider-dot"></div>Resultado Real</div>
+  <div class="divider-item"><div class="divider-dot"></div>+10.000 Clientes</div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="beneficios">
+  <p class="section-label reveal">O que VITALX faz por você</p>
+  <h2 class="section-title reveal">PERFORMANCE<br>SEM LIMITES</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="benefit-number">01</div>
+      <h3 class="benefit-title">Energia Explosiva</h3>
+      <p class="benefit-text">Complexo de cafeína + taurina para energia que dura horas sem o crash do café. Ativação gradual e sustentada para o dia todo.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-number">02</div>
+      <h3 class="benefit-title">Foco Cristalino</h3>
+      <p class="benefit-text">Nootrópicos de grau premium que afinam a mente e eliminam o nevoeiro mental. Clareza total para tomar decisões com velocidade.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-number">03</div>
+      <h3 class="benefit-title">Força & Resistência</h3>
+      <p class="benefit-text">Beta-alanina e creatina monohidratada aumentam a performance física em até 22% nas primeiras 3 semanas de uso consistente.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-number">04</div>
+      <h3 class="benefit-title">Recuperação Acelerada</h3>
+      <p class="benefit-text">BCAAs essenciais e vitaminas do complexo B para reduzir o tempo de recuperação muscular e voltar mais forte no próximo treino.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-number">05</div>
+      <h3 class="benefit-title">Zero Açúcar</h3>
+      <p class="benefit-text">Fórmula limpa e eficiente. Sem adição de açúcares, sem ingredientes artificiais desnecessários. Só o que seu corpo realmente precisa.</p>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="benefit-number">06</div>
+      <h3 class="benefit-title">Humor & Motivação</h3>
+      <p class="benefit-text">Adaptógenos naturais como ashwagandha e rhodiola balanceiam o cortisol e elevam seu estado mental para você se manter no topo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-item reveal">
+    <div class="stat-number">+10K</div>
+    <div class="stat-label">Clientes Ativos</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">4.9★</div>
+    <div class="stat-label">Avaliação Média</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">22%</div>
+    <div class="stat-label">Ganho de Performance</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">30D</div>
+    <div class="stat-label">Garantia Total</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label reveal">Histórias reais</p>
+  <h2 class="section-title reveal">O QUE NOSSOS<br>CLIENTES DIZEM</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Cara, esse produto mudou minha rotina. Antes mal conseguia treinar às 6h da manhã. Hoje acordo animado e com energia pra dar e vender. Melhor investimento que fiz."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">RM</div>
+        <div class="author-info">
+          <strong>Rafael Moreira</strong>
+          <span>São Paulo · Cliente há 4 meses</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Trabalho home office e meu foco estava um desastre. Desde que comecei a usar o VITALX minha produtividade explodiu. Nada de sonolência depois do almoço."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">CS</div>
+        <div class="author-info">
+          <strong>Camila Souza</strong>
+          <span>Rio de Janeiro · Cliente há 2 meses</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Já usei vários pré-treinos e esse é o único que não me deixa travado ou ansioso. Energia limpa, foco real e ainda durmo bem à noite. Top demais."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">LP</div>
+        <div class="author-info">
+          <strong>Lucas Pereira</strong>
+          <span>Curitiba · Cliente há 6 meses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="comprar">
+  <p class="section-label reveal">Escolha seu plano</p>
+  <h2 class="section-title reveal">INVISTA NO SEU<br>POTENCIAL</h2>
+  <div class="pricing-grid">
+    <!-- Starter -->
+    <div class="pricing-card reveal">
+      <p class="plan-name">Starter</p>
+      <p class="plan-price"><sup>R$</sup>97<span>/mês</span></p>
+      <ul class="plan-features">
+        <li>1 Pote (30 doses)</li>
+        <li>Fórmula Completa</li>
+        <li>Frete Grátis</li>
+        <li>Suporte por Email</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline">Começar Agora</button>
+    </div>
+    <!-- Pro (Featured) -->
+    <div class="pricing-card featured reveal">
+      <p class="plan-badge">Mais Vendido</p>
+      <p class="plan-name">Performance</p>
+      <p class="plan-price"><sup>R$</sup>237<span>/trimestre</span></p>
+      <ul class="plan-features">
+        <li>3 Potes (90 doses)</li>
+        <li>Fórmula Completa</li>
+        <li>Frete Grátis + Prioritário</li>
+        <li>Guia de Treino Exclusivo</li>
+        <li>Suporte Dedicado</li>
+      </ul>
+      <button class="btn-plan btn-plan-dark">Quero Este Plano →</button>
+    </div>
+    <!-- Elite -->
+    <div class="pricing-card reveal">
+      <p class="plan-name">Elite</p>
+      <p class="plan-price"><sup>R$</sup>397<span>/semestre</span></p>
+      <ul class="plan-features">
+        <li>6 Potes (180 doses)</li>
+        <li>Fórmula Completa</li>
+        <li>Frete Grátis + Express</li>
+        <li>Guia Nutrição + Treino</li>
+        <li>Consultoria Mensal</li>
+        <li>Acesso VIP Comunidade</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline">Assinar Elite</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <p class="section-label reveal">Garanta o seu agora</p>
+  <h2 class="section-title reveal">PRONTO PARA<br>MUDAR<br>DE NÍVEL?</h2>
+  <p class="hero-desc reveal">Junte-se a mais de 10.000 pessoas que já transformaram sua energia, foco e performance com VITALX.</p>
+  <button class="btn-primary reveal" onclick="document.getElementById('comprar').scrollIntoView({behavior:'smooth'})">Começar Minha Transformação →</button>
+  <p class="guarantee reveal">🔒 Garantia de 30 dias · Compra 100% segura · Entrega em todo Brasil</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VITALX</div>
+  <ul class="footer-links">
+    <li><a href="#">Início</a></li>
+    <li><a href="#">Ingredientes</a></li>
+    <li><a href="#">Contato</a></li>
+    <li><a href="#">Política de Privacidade</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 VITALX. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Staggered grid animations
+  document.querySelectorAll('.benefits-grid .benefit-card, .testimonials-grid .testimonial-card, .pricing-grid .pricing-card').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 0.12}s`;
+  });
+
+  // Button click effects
+  document.querySelectorAll('.btn-primary, .btn-plan').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const ripple = document.createElement('span');
+      ripple.style.cssText = `position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.4);transform:scale(0);animation:ripple 0.6s ease-out;pointer-events:none;left:${e.offsetX-4}px;top:${e.offsetY-4}px`;
+      this.style.position = 'relative';
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+</script>
+
+<style>
+  @keyframes ripple {
+    to { transform: scale(40); opacity: 0; }
+  }
+</style>
+
+</body>
+</html>
+
